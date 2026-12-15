@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Party scoring</title>
+<meta name="description" content="How every Machine Party minigame scores, at 1 to 4 players and at 5 to 8 on Machine Party: Extended: points, examples, ties and how much each minigame counts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/hack-font/3.3.0/web/hack.min.css" rel="stylesheet">
+<style>
+@font-face{font-family:"MP Block";src:url("MPBlock.otf") format("opentype");font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#d6d6d0;--soft:#8f948c;--head:#fff;--acc:#00ff00;--acc-ink:#001a00;--red:#ff2a1a;--panel:#0b100b;--rule:#1f2c1f;--board:#000;--board-ink:#00ff00;--board-dim:#0a7a0a;--bar4:#4a4f48;--bar8:#00ff00;--hero:#000;--hero-ink:#d6d6d0;--glow:0 0 6px rgba(0,255,0,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Hack,"DejaVu Sans Mono",Consolas,monospace;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"MP Block",Impact,"Arial Narrow",sans-serif;font-weight:400;color:var(--head);text-transform:uppercase;line-height:1.05;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(40px,7vw,68px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+h3{font-size:20px}
+h4{font-size:14px;font-weight:700;margin:0 0 4px;color:var(--soft)}
+p{margin:0 0 12px;max-width:72ch}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+b{color:var(--head)}
+a{color:var(--acc)}
+.hero{background:var(--hero);color:var(--hero-ink);border-bottom:1px solid var(--rule)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1 span{display:block;font-size:.62em;color:var(--acc);text-shadow:var(--glow)}
+.hero p{margin-top:16px}
+.ver{font-size:14px;color:var(--soft)}
+.board{background:var(--board);color:var(--board-ink);border:2px solid var(--board-dim);border-radius:6px;padding:16px 18px 12px;box-shadow:0 0 0 6px #000,0 0 28px rgba(0,255,0,.18)}
+.board .row{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto 4.2ch;gap:12px;align-items:center;font-family:VT323,monospace;font-size:clamp(22px,3vw,32px);line-height:1.2;border-bottom:1px solid #062a06;text-shadow:0 0 5px rgba(0,255,0,.6)}
+.board .row:last-of-type{border:0}
+.board .n{color:var(--board-dim)}
+.board .add{font-size:.75em;color:#000;background:var(--board-ink);padding:0 6px;text-shadow:none}
+.board .add.z{background:#062a06;color:var(--board-dim)}
+.board .cap{font-size:13px;color:#7fbf7f;margin:10px 0 0;font-family:Hack,monospace;text-shadow:none}
+nav.band{padding-block:12px;border-bottom:1px solid var(--rule)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}
+.links a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);padding:10px 0 2px}
+.qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.qa>div{background:var(--panel);border:1px solid var(--rule);padding:16px 18px}
+.qa h3{font-size:18px;margin-bottom:8px}
+.qa p{margin:0}
+.new{border:2px solid var(--acc);padding:16px 18px;margin-bottom:28px}
+.new h3{color:var(--acc);margin-bottom:8px}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
+.how h3{font-size:18px;margin-bottom:6px}
+.big{font-family:VT323,monospace;font-size:46px;line-height:1;color:var(--acc);text-shadow:var(--glow);margin-bottom:4px}
+.set{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.set span{background:var(--panel);border:1px solid var(--rule);padding:5px 10px;font-size:14px}
+.set i{font-style:normal;color:var(--acc)}
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+article{background:var(--bg);border:1px solid var(--rule);padding:18px}
+article h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+article h3 small{font-family:Hack,monospace;text-transform:none;font-size:13px;color:var(--soft);white-space:nowrap}
+.what{color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:10px 0}
+.cols>div,.same{border-top:2px solid var(--soft);padding-top:8px}
+.cols>div+div{border-top-color:var(--acc)}
+.same{margin:10px 0}
+.ex{font-size:14px;background:var(--panel);border-left:3px solid var(--acc);padding:8px 10px;margin:0}
+.key{display:flex;gap:18px;font-size:14px;margin-bottom:14px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.key .k4::before{background:var(--bar4)}.key .k8::before{background:var(--bar8)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr);gap:12px;align-items:center}
+.bar .t{display:grid;gap:3px;position:relative}
+.bar .t::after{content:"";position:absolute;left:calc(100% / 1.4);top:-4px;bottom:-4px;border-left:1px dashed var(--soft)}
+.bar .t div{height:18px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-family:VT323,monospace;font-size:18px;color:var(--acc-ink)}
+.b4{background:var(--bar4);color:#fff!important}.b8{background:var(--bar8)}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+footer p{max-width:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.bar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Machine Party <span>Scoring</span></h1>
+<p>What every minigame pays, how it adds up, and who wins a tie: the game's own rules at 1 to 4 players, and <a href="https://github.com/therenow9/MachineParty-Extended">Machine Party: Extended</a>'s at 5 to 8.</p>
+<p class="ver">Machine Party v2.1.2 and Machine Party: Extended 1.3.2. Read from the game's own code.</p>
+</div>
+<div class="board" role="img" aria-label="Example score board after an 8-player last-one-standing round: each minigame point adds 85 to a total">
+<div class="row"><span class="n">1</span><span>BLAZ</span><span class="add">+680</span><span>3825</span></div>
+<div class="row"><span class="n">2</span><span>SOFI</span><span class="add">+510</span><span>3570</span></div>
+<div class="row"><span class="n">3</span><span>NOVA</span><span class="add">+425</span><span>3315</span></div>
+<div class="row"><span class="n">4</span><span>ROBE</span><span class="add">+340</span><span>2890</span></div>
+<div class="row"><span class="n">5</span><span>KITE</span><span class="add">+255</span><span>2720</span></div>
+<div class="row"><span class="n">6</span><span>MOTH</span><span class="add">+170</span><span>2465</span></div>
+<div class="row"><span class="n">7</span><span>JUNO</span><span class="add">+85</span><span>2125</span></div>
+<div class="row"><span class="n">8</span><span>PIKE</span><span class="add z">+0</span><span>1785</span></div>
+<p class="cap">An example board after an 8-player round of a last-one-standing minigame: the first out 0, then 1, 2… 6, and the winner 8, each point worth 85. The names are examples.</p>
+</div>
+</div>
+</header>
+
+<nav class="band"><div class="wrap links">
+<a href="#answers">Quick answers</a><a href="#how">How points work</a><a href="#minigames">Every minigame</a><a href="#worth">How much each counts</a>
+</div></nav>
+
+<section class="band" id="answers"><div class="wrap">
+<h2>Quick answers</h2>
+<div class="qa">
+<div><h3>Inside Job: hide or infect?</h3><p>Surviving the hunt is worth <b>1</b>. Every player you infect is worth <b>1</b>, with no limit, and finding the syringe 1 more. Catch two and you beat any hider.</p></div>
+<div><h3>Duck Hunt: points per kill?</h3><p>At 1-4: <b>1 per duck shot</b> (85), plus 1 for shooting them all. At 5-8 each hunter gets 2 per duck either of them kills, then Duck Hunt counts half: still <b>85 a kill</b> at 7 and 8, 68 at 5 and 119 at 6.</p></div>
+<div><h3>Table Manners: caught mid-bite?</h3><p>It's a race. Empty your plate before the coach's bullet lands and you're finished and safe. If the bullet lands first, you're shot.</p></div>
+<div><h3>Who wins a tie?</h3><p>Whoever was <b>ahead before the last minigame</b>. The board only lets a player pass someone they strictly beat, so a tie keeps the order it had.</p></div>
+<div><h3>Is the last minigame worth more?</h3><p><b>No.</b> No round is weighted, and the last minigame pays like any other. A minigame with 3 rounds just pays out 3 times.</p></div>
+<div><h3>Is 8 players as fair as 4?</h3><p><b>Close, by design.</b> At 5-8 each minigame counts against the others about as much as the game's own does at 4; four are scaled to keep it that way. Inside Job and Firearm Factory keep the game's own points, so with more players they count a little less (<a href="#worth">how much each counts</a>).</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+<div class="new"><h3>New in Extended 1.3.2</h3><p>At 5 to 8 players, Smoke Break now counts 0.45 of its points, Table Manners three quarters, Minefield 0.9 (up from three quarters), and Duck Hunt 0.4 at 5 players and 0.7 at 6. With them, each of these weighs about as much as the game's own does at 4.</p></div>
+<h2>How points work</h2>
+<div class="how">
+<div><div class="big">1 = 85</div><h3>Every point is worth 85</h3><p>A minigame awards a few points (the winner at 4 players usually gets 4). Each one adds 85 to your total on the board.</p></div>
+<div><div class="big">+ + +</div><h3>Rounds add up</h3><p>A minigame with 2 or 3 rounds is played that many times, and every round's points count. Only the session total decides the winner.</p></div>
+<div><div class="big">5-8</div><h3>When the 5-8 rules apply</h3><p>With 5 or more players and everyone running Extended (the couch always is). With 4 or fewer, or anyone on the plain game, every minigame plays the game's own rules.</p></div>
+<div><div class="big">x0.45</div><h3>Four minigames are scaled at 5-8</h3><p>Duck Hunt counts half (0.4 at 5 players, 0.7 at 6), Minefield 0.9, Table Manners three quarters, Smoke Break 0.45. The rest count in full.</p></div>
+<div><div class="big">0</div><h3>Leaving online</h3><p>A player who leaves loses that minigame's points. Their total comes back if they rejoin.</p></div>
+</div>
+<h3 style="margin-top:30px">The Original set, in order</h3>
+<div class="set">
+<span>Minefield <i>3</i></span><span>Chisel Gauntlet <i>2</i></span><span>Firearm Factory <i>3</i></span><span>Wrong Way <i>2</i></span><span>Duck Hunt <i>2</i></span><span>Stable Footing <i>3</i></span><span>Table Manners <i>2</i></span><span>Story break <i>0</i></span><span>Tunnel Hazard <i>3</i></span><span>Inside Job <i>3</i></span><span>Smoke Break <i>2</i></span><span>Debris Platforms <i>3</i></span><span>Spine Breaker <i>3</i></span><span>Lethal Rebound <i>3</i></span><span>Forklift Certified <i>3</i></span><span>The Filter <i>2</i></span>
+</div>
+<p class="note" style="margin-top:8px">The numbers are rounds; the story break pays nothing. A custom game uses the host's own list and rounds; Arcade picks 10 minigames at random, 1 or 2 rounds each.</p>
+</div></section>
+
+<section class="band" id="minigames"><div class="wrap">
+<h2>Every minigame</h2>
+<p class="note">"Players" means the number who started the round. In a last-one-standing minigame the first out gets 0, the next 1, and so on, and the last one standing gets the number of players: 2 ahead of second.</p>
+<div class="cards">
+
+<article id="minefield"><h3>Minefield <small>3 rounds</small></h3>
+<p class="what">Cross the minefield to the van. You have 2 lives.</p>
+<div class="cols"><div><h4>1-4 players</h4><ul><li>+1 for reaching halfway</li><li>+1 for finishing</li><li>+1 for finishing first</li><li>+1 for finishing unhurt</li><li>Most: 4. Dying keeps your halfway point.</li></ul></div>
+<div><h4>5-8 on Extended</h4><ul><li>Ranked: every finisher beats everyone who died</li><li>Died earlier = lower; finished earlier = higher</li><li>+1 for finishing unhurt</li><li>No halfway point. Counts 0.9.</li></ul></div></div>
+<p class="ex">8 players: three die (0, 1, 2); finishers score 8, 6, 6, 4, 3 (the 3rd finished unhurt, tying the 2nd). The winner's 8 is 612 on the board.</p></article>
+
+<article id="chisel"><h3>Chisel Gauntlet <small>2 rounds</small></h3>
+<p class="what">Carve the shape in time: 15 s, 1 s less each round, never under 5. The couch gets 5 s more. A wrong carving is out.</p>
+<div class="same"><h4>All player counts</h4><ul><li>You start with as many points as there are players</li><li>Going out costs you the number of players still in that round</li><li>The last one in keeps them all</li><li>If everyone gets one wrong, everyone is out with 0</li></ul></div>
+<p class="ex">4 players: out with 4 left = 0, with 3 left = 1, with 2 left = 2; the winner keeps 4.</p></article>
+
+<article id="firearm"><h3>Firearm Factory <small>3 rounds</small></h3>
+<p class="what">Build a gun from the parts, then use it.</p>
+<div class="same"><h4>All player counts</h4><ul><li>+1 for assembling your gun</li><li>+1 per kill</li><li>+1 for being the last one standing</li><li>Most: players + 1</li><li>Two shots on one player at once: only the first kill counts, with everyone on Extended</li></ul></div>
+<p class="ex">4 players: A builds a gun and shoots B and C (3). D shoots A and is last (2).</p></article>
+
+<article id="wrongway"><h3>Wrong Way <small>2 rounds</small></h3>
+<p class="what">Get to the top of the escalator.</p>
+<div class="same"><h4>All player counts</h4><ul><li>First to the top: +2, every later finisher: +1</li><li>Each time someone falls, everyone still on the escalator gets +1</li><li>The last one left: +1</li></ul></div>
+<p class="ex">4 players, nobody reaches the top: first to fall 0, then 1, then 2; the last one left 4.</p></article>
+
+<article id="duckhunt"><h3>Duck Hunt <small>2 rounds</small></h3>
+<p class="what">Each round, everyone takes a turn as hunter while the rest run for the exit as ducks.</p>
+<div class="cols"><div><h4>1-4 players</h4><ul><li>Hunter: +1 per duck shot, +1 for shooting them all</li><li>Duck: +1 for escaping, +2 for escaping first</li><li>A shot duck gets nothing</li></ul></div>
+<div><h4>5-8 on Extended</h4><ul><li>Two hunters from 6 players; each gets +2 per duck either of them kills, and the damage on a duck that escapes</li><li>Ducks are ranked: the first to escape scores most, then 2 less each; the first shot scores 0, then 2 more each</li><li>Counts half: 0.4 at 5 players, 0.7 at 6</li></ul></div></div>
+<p class="ex">8 players, one turn (6 ducks): four shot (0, 2, 4, 6), two escape (10, 8); each hunter 8. Halved at the end.</p></article>
+
+<article id="stable"><h3>Stable Footing <small>3 rounds</small></h3>
+<p class="what">Last one standing on the dance floor.</p>
+<div class="same"><h4>All player counts</h4><ul><li>First to fall 0, next 1, and so on</li><li>The last one standing scores the number of players: 2 ahead of second</li></ul></div>
+<p class="ex">8 players: falls score 0 to 6; the winner scores 8.</p></article>
+
+<article id="tablemanners"><h3>Table Manners <small>2 rounds</small></h3>
+<p class="what">Eat 100 peas while the coach isn't looking. Get caught and he shoots.</p>
+<div class="cols"><div><h4>1-4 players</h4><ul><li>+1 at halfway (50 peas)</li><li>+1 for finishing</li><li>+1 for finishing first</li><li>Shot: nothing more. Most: 3.</li></ul></div>
+<div><h4>5-8 on Extended</h4><ul><li>Ranked, lowest first: shot before halfway, shot after halfway, then finishers (a later finish ranks lower)</li><li>Your rank counts from 0; the first to finish +1</li><li>Counts three quarters, as the game's 3 is three quarters of a normal minigame's 4</li></ul></div></div>
+<p class="ex">Caught mid-bite (any player count, everyone on Extended): an empty plate before the bullet lands means you're finished and safe.</p></article>
+
+<article id="tunnel"><h3>Tunnel Hazard <small>3 rounds</small></h3>
+<p class="what">Last one standing while the trains run.</p>
+<div class="same"><h4>All player counts</h4><ul><li>First out 0, next 1, and so on</li><li>Last one standing: 2 ahead of second, even if someone left mid-round (on Extended)</li></ul></div>
+<p class="ex">8 players: 0 to 6 for those out; the winner 8.</p></article>
+
+<article id="insidejob"><h3>Inside Job <small>3 rounds</small></h3>
+<p class="what">Search the office. Whoever finds the syringe starts infecting; the infected join the hunt 5 s later, running 1.25× as fast.</p>
+<div class="same"><h4>All player counts</h4><ul><li>+1 for finding the syringe</li><li>+1 for every player you infect</li><li>+1 for everyone not infected when the hunt ends</li><li>The hunt lasts 60 s; on Extended 45 s at 5-6 players, 30 s at 7-8</li></ul></div>
+<p class="ex">4 players: A finds it (1) and infects B (2); B infects C (1); D hides to the end (1).</p></article>
+
+<article id="smokebreak"><h3>Smoke Break <small>2 rounds</small></h3>
+<p class="what">Finish within 30 s; whoever hasn't is shot.</p>
+<div class="cols"><div><h4>1-4 players</h4><ul><li>1st to finish: 2</li><li>2nd and 3rd: 1</li><li>4th: 0, the same as being shot</li></ul></div>
+<div><h4>5-8 on Extended</h4><ul><li>1st: players + 1</li><li>2nd: players − 1, then 1 less each</li><li>Shot: 0</li><li>Counts 0.45, to weigh as little as the game's 2, 1, 1</li></ul></div></div>
+<p class="ex">8 players, five finish: 9, 7, 6, 5, 4; three shot get 0. The first's 9 is 344 on the board.</p></article>
+
+<article id="debris"><h3>Debris Platforms <small>3 rounds</small></h3>
+<p class="what">Last one standing on the junk platforms.</p>
+<div class="same"><h4>All player counts</h4><ul><li>First out 0, next 1, and so on</li><li>Last one standing: 2 ahead of second, even if someone left mid-round (on Extended)</li></ul></div>
+<p class="ex">8 players: 0 to 6 for those out; the winner 8.</p></article>
+
+<article id="spine"><h3>Spine Breaker <small>3 rounds</small></h3>
+<p class="what">Last one standing while the spider hunts you. From 6 players there are two.</p>
+<div class="same"><h4>All player counts</h4><ul><li>First out 0, next 1, and so on</li><li>Last one standing: 2 ahead of second, even if someone left mid-round (on Extended)</li></ul></div>
+<p class="ex">8 players: 0 to 6 for those out; the winner 8.</p></article>
+
+<article id="lethal"><h3>Lethal Rebound <small>3 rounds</small></h3>
+<p class="what">Last one standing as the roombas bounce around.</p>
+<div class="same"><h4>All player counts</h4><ul><li>First out 0, next 1, and so on</li><li>Last one standing: 2 ahead of second, even if someone left mid-round (on Extended)</li></ul></div>
+<p class="ex">8 players: 0 to 6 for those out; the winner 8.</p></article>
+
+<article id="forklift"><h3>Forklift Certified <small>3 rounds</small></h3>
+<p class="what">Push crates into your bay. Each turn lasts 20 s, 1 s less each time, never under 15.</p>
+<div class="same"><h4>All player counts</h4><ul><li>At the end of each turn: an empty bay is out</li><li>Then everyone with fewer crates than the leader is out</li><li>If all are level, nobody goes out</li><li>Players out in the same turn share a score: the number already out</li><li>The winner scores the number of players</li></ul></div>
+<p class="ex">4 players: turn 1, A 3, B 3, C 1, D 0: D out (0), C out (1). Turn 2, A 2, B 1: B out (2). A wins with 4.</p></article>
+
+<article id="filter"><h3>The Filter <small>2 rounds</small></h3>
+<p class="what">Burn or recycle the items correctly: 15 s a turn, 1 s less each time, never under 10. A wrong sort costs time, not points.</p>
+<div class="cols"><div><h4>1-4 players</h4><ul><li>The fewest right sorts goes out (one at random if several have 0)</li><li>A tie for fewest above 0: nobody goes out</li><li>Out: 0, 1, 2…; the last one in: the number of players</li></ul></div>
+<div><h4>5-8 on Extended</h4><ul><li>Up to 2 go out a turn, so it lasts about 4 turns</li><li>A tie at the cut: the most wrong sorts goes out</li><li>Points as at 1-4: the winner 2 ahead</li></ul></div></div>
+<p class="ex">8 players: 0 to 6 for those out; the winner 8.</p></article>
+
+</div>
+</div></section>
+
+<section class="band alt" id="worth"><div class="wrap">
+<h2>How much each minigame counts</h2>
+<p>How much one round moves the standings, against a last-one-standing round at the same player count (the dashed line, 100). Grey is the game's own at 4 players; green is Extended at 8.</p>
+<div class="key"><span class="k4">4 players, the game</span><span class="k8">8 players, Extended 1.3.2</span></div>
+<div class="bars" id="bars"></div>
+<p class="note" style="margin-top:14px">An estimate from the rules, not from real matches: a small program scores thousands of random results for each minigame at each player count (every player equally likely to win, die or finish, under several guesses at how often that happens) and measures how far apart the scores land. Inside Job and Firearm Factory keep the game's own points: a catch, a hide or a kill is worth 1 at any player count, so with more players a typical round of them spreads the scores less. Duck Hunt is the heaviest minigame at every player count, as in the game.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Worked out from the game's code and <a href="https://github.com/therenow9/MachineParty-Extended">Machine Party: Extended</a> 1.3.2; examples are calculated, not taken from real matches. Machine Party is by Mike Klubnika and GDeavid. This is an unofficial community page, not affiliated with or endorsed by the developer or publisher of Machine Party.</p>
+</div></footer>
+
+<script>
+{
+const rows=[["Last one standing",100,100],["Chisel Gauntlet",105,107],["Duck Hunt",126,128],["Minefield",87,90],["Firearm Factory",85,54],["Table Manners",71,75],["Inside Job",64,41],["Smoke Break",51,55]];
+const top=140;
+document.getElementById("bars").innerHTML=rows.map(([n,a,b])=>`<div class="bar"><b>${n}</b><div class="t"><div class="b4" style="width:${a/top*100}%">${a}</div><div class="b8" style="width:${b/top*100}%">${b}</div></div></div>`).join("");
+}
+</script>
+</body>
+</html>
