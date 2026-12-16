@@ -86,7 +86,7 @@ footer p{max-width:none}
 <div>
 <h1>Machine Party <span>Scoring</span></h1>
 <p>What every minigame pays, how it adds up, and who wins a tie: the game's own rules at 1 to 4 players, and <a href="https://github.com/therenow9/MachineParty-Extended">Machine Party: Extended</a>'s at 5 to 8.</p>
-<p class="ver">Machine Party v2.1.2 and Machine Party: Extended 1.3.2. Read from the game's own code.</p>
+<p class="ver">Machine Party v2.1.2 and Machine Party: Extended 1.3.3. Read from the game's own code.</p>
 </div>
 <div class="board" role="img" aria-label="Example score board after an 8-player last-one-standing round: each minigame point adds 85 to a total">
 <div class="row"><span class="n">1</span><span>BLAZ</span><span class="add">+680</span><span>3825</span></div>
@@ -111,7 +111,7 @@ footer p{max-width:none}
 <div class="qa">
 <div><h3>Inside Job: hide or infect?</h3><p>Surviving the hunt is worth <b>1</b>. Every player you infect is worth <b>1</b>, with no limit, and finding the syringe 1 more. Catch two and you beat any hider.</p></div>
 <div><h3>Duck Hunt: points per kill?</h3><p>At 1-4: <b>1 per duck shot</b> (85), plus 1 for shooting them all. At 5-8 each hunter gets 2 per duck either of them kills, then Duck Hunt counts half: still <b>85 a kill</b> at 7 and 8, 68 at 5 and 119 at 6.</p></div>
-<div><h3>Table Manners: caught mid-bite?</h3><p>It's a race. Empty your plate before the coach's bullet lands and you're finished and safe. If the bullet lands first, you're shot.</p></div>
+<div><h3>Table Manners: caught mid-bite?</h3><p>It's a race. Empty your plate before the coach pulls the trigger and you're finished and safe: his gun jams. A last bite already on its way to your mouth counts too. Otherwise you're shot.</p></div>
 <div><h3>Who wins a tie?</h3><p>Whoever was <b>ahead before the last minigame</b>. The board only lets a player pass someone they strictly beat, so a tie keeps the order it had.</p></div>
 <div><h3>Is the last minigame worth more?</h3><p><b>No.</b> No round is weighted, and the last minigame pays like any other. A minigame with 3 rounds just pays out 3 times.</p></div>
 <div><h3>Is 8 players as fair as 4?</h3><p><b>Close, by design.</b> At 5-8 each minigame counts against the others about as much as the game's own does at 4; four are scaled to keep it that way. Inside Job and Firearm Factory keep the game's own points, so with more players they count a little less (<a href="#worth">how much each counts</a>).</p></div>
@@ -119,6 +119,7 @@ footer p{max-width:none}
 </div></section>
 
 <section class="band alt" id="how"><div class="wrap">
+<div class="new"><h3>New in Extended 1.3.3</h3><p>Table Manners: the coach's gun jams on a caught player whose plate is empty when he pulls the trigger. That follows the game's own scoring, with one exception: a last bite already on its way to your mouth now counts as finishing. At 6 to 8 players, a caught player can keep eating until then too. It applies while everyone runs Extended.</p></div>
 <div class="new"><h3>New in Extended 1.3.2</h3><p>At 5 to 8 players, Smoke Break now counts 0.45 of its points, Table Manners three quarters, Minefield 0.9 (up from three quarters), and Duck Hunt 0.4 at 5 players and 0.7 at 6. With them, each of these weighs about as much as the game's own does at 4.</p></div>
 <h2>How points work</h2>
 <div class="how">
@@ -176,7 +177,7 @@ footer p{max-width:none}
 <p class="what">Eat 100 peas while the coach isn't looking. Get caught and he shoots.</p>
 <div class="cols"><div><h4>1-4 players</h4><ul><li>+1 at halfway (50 peas)</li><li>+1 for finishing</li><li>+1 for finishing first</li><li>Shot: nothing more. Most: 3.</li></ul></div>
 <div><h4>5-8 on Extended</h4><ul><li>Ranked, lowest first: shot before halfway, shot after halfway, then finishers (a later finish ranks lower)</li><li>Your rank counts from 0; the first to finish +1</li><li>Counts three quarters, as the game's 3 is three quarters of a normal minigame's 4</li></ul></div></div>
-<p class="ex">Caught mid-bite (any player count, everyone on Extended): an empty plate before the bullet lands means you're finished and safe.</p></article>
+<p class="ex">Caught mid-bite (any player count, everyone on Extended): if your plate is empty when the coach pulls the trigger, or your last bite is on its way to your mouth, you're finished and safe, and his gun jams. If you're shot, a bite that lands just after still counts towards halfway.</p></article>
 
 <article id="tunnel"><h3>Tunnel Hazard <small>3 rounds</small></h3>
 <p class="what">Last one standing while the trains run.</p>
@@ -226,13 +227,13 @@ footer p{max-width:none}
 <section class="band alt" id="worth"><div class="wrap">
 <h2>How much each minigame counts</h2>
 <p>How much one round moves the standings, against a last-one-standing round at the same player count (the dashed line, 100). Grey is the game's own at 4 players; green is Extended at 8.</p>
-<div class="key"><span class="k4">4 players, the game</span><span class="k8">8 players, Extended 1.3.2</span></div>
+<div class="key"><span class="k4">4 players, the game</span><span class="k8">8 players, Extended 1.3.3</span></div>
 <div class="bars" id="bars"></div>
 <p class="note" style="margin-top:14px">An estimate from the rules, not from real matches: a small program scores thousands of random results for each minigame at each player count (every player equally likely to win, die or finish, under several guesses at how often that happens) and measures how far apart the scores land. Inside Job and Firearm Factory keep the game's own points: a catch, a hide or a kill is worth 1 at any player count, so with more players a typical round of them spreads the scores less. Duck Hunt is the heaviest minigame at every player count, as in the game.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Worked out from the game's code and <a href="https://github.com/therenow9/MachineParty-Extended">Machine Party: Extended</a> 1.3.2; examples are calculated, not taken from real matches. Machine Party is by Mike Klubnika and GDeavid. This is an unofficial community page, not affiliated with or endorsed by the developer or publisher of Machine Party.</p>
+<p>Worked out from the game's code and <a href="https://github.com/therenow9/MachineParty-Extended">Machine Party: Extended</a> 1.3.3; examples are calculated, not taken from real matches. Machine Party is by Mike Klubnika and GDeavid. This is an unofficial community page, not affiliated with or endorsed by the developer or publisher of Machine Party.</p>
 </div></footer>
 
 <script>
